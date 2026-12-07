@@ -97,6 +97,90 @@ const { tool } = Astro.props as { tool: Tool };
         <div id="bioCount" class="notice" aria-live="polite"></div>
         <div class="panel" style="padding:1rem;margin-top:1rem;max-width:380px"><div style="font-size:2rem">◉</div><strong id="bioName">Your profile</strong><p id="bioPreview">Your bio preview appears here.</p><span class="button secondary">Link in bio ↗</span></div>
       </>}
+      {tool.kind === 'yt-resizer' && <>
+        <div class="field"><label for="imageFile">Choose a thumbnail image</label><input id="imageFile" type="file" accept="image/*" /></div>
+        <div class="field"><label for="thumbFocusX">Horizontal focal point</label><input id="thumbFocusX" type="range" min="0" max="100" value="50" /></div>
+        <div class="field"><label for="thumbFocusY">Vertical focal point</label><input id="thumbFocusY" type="range" min="0" max="100" value="50" /></div>
+        <div class="field"><label for="thumbZoom">Zoom</label><input id="thumbZoom" type="range" min="100" max="300" value="100" /><output id="thumbZoomValue">100%</output></div>
+        <div class="field"><label for="thumbFormat">Export format</label><select id="thumbFormat"><option value="image/jpeg">JPG (smaller file)</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        <div class="field"><label for="thumbQuality">JPG / WebP quality</label><input id="thumbQuality" type="range" min="30" max="95" value="85" /><output id="thumbQualityValue">85%</output></div>
+        <label><input id="timestampOverlay" type="checkbox" checked /> Show timestamp badge safe-zone</label>
+        <div class="toolbar"><button class="button" id="exportThumbnail">Export 1280 × 720</button><button class="button secondary" id="copyThumbnailInfo">Copy export details</button></div>
+        <p id="thumbnailExportSize" class="notice" aria-live="polite">Choose an image to see export size.</p>
+        <p class="notice">YouTube thumbnails must meet its current file requirements. PNG may exceed 2 MB; use JPG or WebP when needed. This tool reports the actual output size.</p>
+      </>}
+      {tool.kind === 'yt-titles' && <>
+        <div class="field"><label for="titleTopic">Video topic or keyword</label><input id="titleTopic" placeholder="e.g. plan a weekly budget" /></div>
+        <div class="field"><label for="titleAudience">Audience</label><input id="titleAudience" placeholder="e.g. first-time freelancers" /></div>
+        <div class="field"><label for="titleStyle">Title style</label><select id="titleStyle"><option>How-To</option><option>Listicle</option><option>Curiosity Gap</option><option>Comparison</option><option>Tutorial</option><option>Review</option></select></div>
+        <div class="toolbar"><button class="button" id="generateTitles">Generate title ideas</button></div>
+        <p class="notice">Drafts are starting points, not CTR guarantees. Keep each title accurate to the video.</p>
+        <div id="titleResults" class="generator-results" aria-live="polite"></div>
+      </>}
+      {tool.kind === 'yt-description' && <>
+        <div class="field"><label for="descriptionHook">Hook summary</label><textarea id="descriptionHook" placeholder="Explain what viewers will learn in the opening lines."></textarea></div>
+        <div class="field"><label for="descriptionChapters">Chapters (one per line: 00:00 Intro)</label><textarea id="descriptionChapters" placeholder="00:00 Intro&#10;00:45 First section&#10;02:10 Practical example"></textarea></div>
+        <div class="field"><label for="descriptionLinks">Key links (one per line)</label><textarea id="descriptionLinks" placeholder="Resource: https://example.com"></textarea></div>
+        <div class="field"><label for="descriptionSocial">Social handles (one per line)</label><textarea id="descriptionSocial" placeholder="Instagram: @yourname"></textarea></div>
+        <div class="field"><label for="descriptionHashtags">Hashtags (up to 3 recommended)</label><input id="descriptionHashtags" placeholder="#CreatorTips #VideoTopic" /></div>
+        <label><input id="affiliateDisclosure" type="checkbox" /> Include affiliate disclosure</label>
+        <div class="toolbar"><button class="button" id="buildDescription">Build description</button><button class="button secondary" id="copyDescription">Copy description</button></div>
+        <p id="chapterValidation" class="notice" aria-live="polite">Add chapters starting at 00:00; at least 3 are recommended by this validator.</p>
+        <div class="field"><label for="descriptionResult">Ready-to-paste description</label><textarea id="descriptionResult" readonly></textarea></div>
+        <p id="descriptionCount" class="notice" aria-live="polite">0 / 5,000 characters</p>
+      </>}
+      {tool.kind === 'yt-tags' && <>
+        <div class="field"><label for="tagTopic">Primary video topic or keyword</label><input id="tagTopic" placeholder="e.g. beginner home gardening" /></div>
+        <div class="toolbar"><button class="button" id="generateVideoTags">Generate tag ideas</button><button class="button secondary" id="copyVideoTags">Copy selected tags</button></div>
+        <p id="videoTagCount" class="notice" aria-live="polite">0 / 500 characters</p>
+        <div id="videoTagGroups" class="tag-groups" aria-live="polite"></div>
+        <p class="notice">Tags are optional metadata and do not guarantee search ranking. Include only terms that accurately describe the video.</p>
+      </>}
+      {tool.kind === 'hashtag-generator' && <>
+        <div class="field"><label for="hashtagTopic">Topic or niche</label><input id="hashtagTopic" placeholder="e.g. plant-based meal prep" /></div>
+        <div class="field"><label for="hashtagPlatform">Platform</label><select id="hashtagPlatform"><option>Instagram</option><option>LinkedIn</option><option>YouTube Shorts</option><option>X</option></select></div>
+        <div class="toolbar"><button class="button" id="generateHashtags">Generate hashtag ideas</button><button class="button secondary" id="copyGeneratedHashtags">Copy selected hashtags</button></div>
+        <p id="hashtagRecommendation" class="notice" aria-live="polite"></p>
+        <div id="generatedHashtagGroups" class="tag-groups" aria-live="polite"></div>
+      </>}
+      {tool.kind === 'ig-bio-generator' && <>
+        <div class="field"><label for="bioRole">Name or role</label><input id="bioRole" placeholder="e.g. Maya | nutrition coach" /></div>
+        <div class="field"><label for="bioNiche">Niche</label><input id="bioNiche" placeholder="e.g. simple plant-based meals" /></div>
+        <div class="field"><label for="bioValue">Value proposition</label><input id="bioValue" placeholder="e.g. helping busy people cook with confidence" /></div>
+        <div class="field"><label for="bioCta">Call to action</label><input id="bioCta" placeholder="e.g. get the free recipe guide ↓" /></div>
+        <div class="field"><label for="bioVibe">Vibe</label><select id="bioVibe"><option>Minimal</option><option>Creator</option><option>Founder</option><option>Aesthetic</option><option>Store / Brand</option></select></div>
+        <div class="toolbar"><button class="button" id="generateBios">Generate bio options</button></div>
+        <div class="panel bio-mobile-preview" aria-label="Mobile Instagram profile preview"><div class="bio-avatar">PG</div><div><strong id="bioGeneratedName">Your profile</strong><p id="bioGeneratedPreview">Choose a bio option to preview it.</p><span class="button secondary">↗ yourlink.example</span></div></div>
+        <div id="bioGeneratorResults" class="generator-results" aria-live="polite"></div>
+      </>}
+      {tool.kind === 'ig-fonts' && <>
+        <div class="field"><label for="fontSource">Your text</label><textarea id="fontSource" placeholder="Type a short bio line or caption"></textarea></div>
+        <p class="notice">Decorative Unicode can be harder for screen readers to pronounce, search, translate, or copy. Use plain text for important information and test with your audience.</p>
+        <div id="fontResults" class="font-results" aria-live="polite"></div>
+      </>}
+      {tool.kind === 'caption-generator' && <>
+        <div class="field"><label for="captionTopic">Topic</label><input id="captionTopic" placeholder="e.g. a simple way to plan content" /></div>
+        <div class="field"><label for="captionPlatform">Platform</label><select id="captionPlatform"><option>Instagram</option><option>LinkedIn</option><option>X</option><option>YouTube Shorts</option></select></div>
+        <div class="field"><label for="captionTone">Tone</label><select id="captionTone"><option>Educational</option><option>Storytelling</option><option>Punchy / Bold</option><option>Casual</option><option>Promotional</option></select></div>
+        <div class="field"><label for="captionCta">Call to action</label><input id="captionCta" placeholder="e.g. save this for later" /></div>
+        <div class="toolbar"><button class="button" id="generateCaptions">Generate caption ideas</button></div>
+        <div id="captionResults" class="generator-results" aria-live="polite"></div>
+      </>}
+      {tool.kind === 'video-gif' && <>
+        <div class="field"><label for="videoFile">Choose a local video (MP4, WebM, or supported MOV)</label><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" /></div>
+        <video id="videoPreview" controls playsinline preload="metadata" aria-label="Local video preview"></video>
+        <p id="videoDuration" class="notice">Selected video is processed locally and never uploaded.</p>
+        <div class="field"><label for="gifStart">Start time (seconds)</label><input id="gifStart" type="number" min="0" step="0.1" value="0" /></div>
+        <div class="field"><label for="gifEnd">End time (seconds)</label><input id="gifEnd" type="number" min="0" step="0.1" value="3" /></div>
+        <div class="field"><label for="gifWidth">Output width</label><select id="gifWidth"><option value="320">320 px</option><option value="480" selected>480 px</option><option value="640">640 px</option></select></div>
+        <div class="field"><label for="gifFps">Frame rate</label><select id="gifFps"><option value="8">8 FPS</option><option value="12" selected>12 FPS</option><option value="15">15 FPS</option></select></div>
+        <label><input id="gifLoop" type="checkbox" checked /> Loop continuously</label>
+        <div class="toolbar"><button class="button" id="convertGif">Convert to GIF</button><a id="downloadGif" class="button secondary" hidden download="pulsegrid-animation.gif">Download GIF</a></div>
+        <progress id="gifProgress" max="100" value="0" style="width:100%" aria-label="GIF conversion progress"></progress>
+        <p id="gifOutputInfo" class="notice" aria-live="polite">Choose a video to begin.</p>
+        <p class="notice">Long clips can use substantial browser memory. Keep the selected segment short and close the tab after large conversions.</p>
+      </>}
+      {['yt-resizer', 'yt-titles', 'yt-description', 'yt-tags', 'hashtag-generator', 'ig-bio-generator', 'ig-fonts', 'caption-generator', 'video-gif'].includes(tool.kind) && <details class="local-history"><summary>Recent work saved on this device</summary><div id="toolHistory"></div></details>}
     </div>
     <div class="panel" style="padding:1.25rem">
       <h2 style="margin-top:0">Live preview</h2>
@@ -110,9 +194,16 @@ const { tool } = Astro.props as { tool: Tool };
       <p class="status" id="toolStatus" aria-live="polite">Your files stay on this device; nothing is uploaded.</p>
       <div id="livePreview" class="output" aria-live="polite"></div>
       {tool.kind === 'thumbnail' && <div class="notice" style="margin-top:1rem">Preview layouts are illustrative. Verify title truncation and current UI in YouTube before publishing.</div>}
+      {tool.kind === 'yt-resizer' && <p class="notice" style="margin-top:1rem">The canvas exports at exactly 1280 × 720 px. A timestamp mask marks a conservative lower-right safe area; verify current YouTube UI before publishing.</p>}
     </div>
   </div>
   <script>
-    import '../scripts/tool.ts';
+    const toolKind = document.body.dataset.toolKind;
+    if (['formatter', 'safezone', 'thumbnail', 'post', 'resizer', 'carousel', 'utm', 'calculator', 'hashtags', 'bio'].includes(toolKind ?? '')) {
+      import('../scripts/tool.ts');
+    }
+    if (['yt-resizer', 'yt-titles', 'yt-description', 'yt-tags', 'hashtag-generator', 'ig-bio-generator', 'ig-fonts', 'caption-generator', 'video-gif'].includes(toolKind ?? '')) {
+      import('../scripts/creator-tools.ts');
+    }
   </script>
 </section>

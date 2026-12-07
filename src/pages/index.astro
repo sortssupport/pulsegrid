@@ -10,7 +10,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PU
       <p class="eyebrow">Creator studio · private by design</p>
       <h1 style="max-width:850px;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.06em;margin:.65rem 0 1rem">Make every post<br /><span style="color:var(--green)">count before it’s live.</span></h1>
       <p style="max-width:650px;color:var(--muted);font-size:1.15rem">A focused toolkit for social creators. Format, calculate, preview, and export — with your work processed right in your browser.</p>
-      <a href="#tools" class="button" style="margin-top:.75rem">Explore all 10 tools ↓</a>
+      <a href="#tools" class="button" style="margin-top:.75rem">Explore all 19 tools ↓</a>
       <div class="ecosystem"><span>Part of the SortsToolStack network:</span><a href="https://sortstoolstack.in" rel="noopener">Main hub</a><a href="https://devtools.sortstoolstack.in" rel="noopener">DevTools</a><a href="https://imvora.sortstoolstack.in" rel="noopener">Imvora image studio</a><strong>Pulsegrid active</strong></div>
     </section>
     <section id="tools" class="container" style="padding-block:1.5rem">
@@ -18,9 +18,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PU
         <div><p class="eyebrow">Your creator toolkit</p><h2 style="font-size:2rem;margin:.25rem 0">Find the right tool</h2></div>
         <div class="field" style="margin:0;min-width:min(100%,290px)"><label class="sr-only" for="toolSearch">Search tools</label><input id="toolSearch" type="search" placeholder="Search creator tools..." /></div>
       </div>
-      <div class="toolbar" aria-label="Filter tools"><button class="button secondary tool-filter" data-filter="all">All tools</button><button class="button secondary tool-filter" data-filter="text">Text & planning</button><button class="button secondary tool-filter" data-filter="visual">Image & preview</button><button class="button secondary tool-filter" data-filter="growth">Analytics & links</button></div>
+      <div class="toolbar" aria-label="Filter tools"><button class="button secondary tool-filter" data-filter="all">All tools</button><button class="button secondary tool-filter" data-filter="youtube">YouTube Tools</button><button class="button secondary tool-filter" data-filter="instagram">Instagram Tools</button><button class="button secondary tool-filter" data-filter="visual">Video & Image Tools</button><button class="button secondary tool-filter" data-filter="writing">Writing & Growth Tools</button></div>
       <div class="tool-grid">
-        {tools.map((tool) => <a class="tool-card panel" href={`/${tool.slug}`} data-tool-card data-kind={tool.kind} data-search={`${tool.name} ${tool.short} ${tool.keywords.join(' ')}`.toLowerCase()}>
+        {tools.map((tool) => <a class="tool-card panel" href={`/${tool.slug}`} data-tool-card data-categories={tool.categories.join(' ')} data-search={`${tool.name} ${tool.short} ${tool.keywords.join(' ')}`.toLowerCase()}>
           <span class="tool-icon">{tool.icon}</span><h3>{tool.name}</h3><p>{tool.short}</p>
         </a>)}
       </div>
@@ -48,11 +48,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PU
       const value = search?.value.trim().toLowerCase() ?? '';
       let shown = 0;
       for (const card of cards) {
-        const category = card.dataset.kind ?? '';
-        const filterMatches = activeFilter === 'all'
-          || (activeFilter === 'text' && ['formatter', 'hashtags', 'bio'].includes(category))
-          || (activeFilter === 'visual' && ['safezone', 'thumbnail', 'post', 'resizer', 'carousel'].includes(category))
-          || (activeFilter === 'growth' && ['utm', 'calculator'].includes(category));
+        const categories = card.dataset.categories?.split(' ') ?? [];
+        const filterMatches = activeFilter === 'all' || categories.includes(activeFilter);
         const visible = filterMatches && (card.dataset.search ?? '').includes(value);
         card.hidden = !visible;
         if (visible) shown++;

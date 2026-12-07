@@ -8,6 +8,9 @@ export function getStaticPaths() {
 }
 const { tool } = Astro.props;
 const pageUrl = `https://pulsegrid.sortstoolstack.in/${tool.slug}`;
+const relatedTools = (tool.related ?? [])
+  .map((slug: string) => tools.find((candidate) => candidate.slug === slug))
+  .filter((candidate): candidate is (typeof tools)[number] => Boolean(candidate));
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -39,5 +42,9 @@ const schema = {
       <h3>Does this tool post to my accounts?</h3><p>No. PULSEGRID has no social account connection. You remain in control of reviewing and publishing your work.</p>
       <h3>Are platform measurements guaranteed?</h3><p>No. Any platform limits and interface previews are practical references, not official specifications. Verify important details with the platform before publication.</p>
     </section>
+    {relatedTools.length > 0 && <section class="container" style="max-width:1120px;margin-top:3rem">
+      <h2>Related creator tools</h2>
+      <div class="tool-grid">{relatedTools.map((related) => <a class="tool-card panel" href={`/${related.slug}`}><span class="tool-icon">{related.icon}</span><h3>{related.name}</h3><p>{related.short}</p></a>)}</div>
+    </section>}
   </main>
 </SiteLayout>
