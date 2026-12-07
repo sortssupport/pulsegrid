@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { guides } from '../../data/guides';
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const url = `https://pulsegrid.sortstoolstack.in/blog/${guide.slug}`;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.description,
+  datePublished: guide.date, dateModified: guide.date, author: { '@type': 'Organization', name: 'PULSEGRID' },
+  publisher: { '@type': 'Organization', name: 'PULSEGRID' }, mainEntityOfPage: url,
+};
+---
+<SiteLayout title={`${guide.title} | PULSEGRID Guides`} description={guide.description} canonical={url} schema={schema} ogType="article">
+  <main class="container" style="padding-block:3rem">
+    <article class="prose" style="max-width:820px;margin-inline:auto">
+      <a href="/blog" style="color:var(--muted);text-decoration:none">← All guides</a>
+      <p class="eyebrow" style="margin-top:1.5rem">PULSEGRID creator guide</p>
+      <h1 style="font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;letter-spacing:-.05em">{guide.title}</h1>
+      <p style="font-size:1.15rem">{guide.intro}</p>
+      {guide.sections.map((section) => <section><h2>{section.heading}</h2><p set:html={section.body.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')} />{section.bullets && <ul>{section.bullets.map((item) => <li>{item}</li>)}</ul>}</section>)}
+      <p><a href="/" class="button">Explore free creator tools</a></p>
+    </article>
+  </main>
+</SiteLayout>

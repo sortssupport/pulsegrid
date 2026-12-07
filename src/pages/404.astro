@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { tools } from '../data/tools';
+---
+<SiteLayout title="Page not found | PULSEGRID" description="The page you requested could not be found." canonical="https://pulsegrid.sortstoolstack.in/404" noindex={true}>
+  <main class="container" style="padding-block:5rem;text-align:center">
+    <p class="eyebrow">404 · page not found</p><h1 style="font-size:clamp(2.5rem,8vw,5rem);margin:.5rem">This link went off-grid.</h1>
+    <p style="color:var(--muted)">The page may have moved or the URL may be mistyped.</p>
+    <p><a class="button" href="/">Back to PULSEGRID</a> <a class="button secondary" href="/blog">Browse creator guides</a></p>
+    <div class="tool-grid" style="max-width:850px;margin:2rem auto;text-align:left">{tools.slice(0, 3).map((tool) => <a href={`/${tool.slug}`} class="tool-card panel"><h3>{tool.name}</h3><p>{tool.short}</p></a>)}</div>
+  </main>
+</SiteLayout>

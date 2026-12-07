@@ -1,0 +1,118 @@
+---
+import type { Tool } from '../data/tools';
+const { tool } = Astro.props as { tool: Tool };
+---
+<section class="container" style="padding-block:2rem">
+  <div class="tool-workspace">
+    <div class="panel" style="padding:1.25rem">
+      <h2 style="margin-top:0">Your workspace</h2>
+      {tool.kind === 'formatter' && <>
+        <div class="field"><label for="sourceText">Write or paste your post</label><textarea id="sourceText" placeholder="Start with a clear, useful idea..."></textarea></div>
+        <div class="toolbar">
+          <button class="button secondary format" data-style="bold">Bold</button><button class="button secondary format" data-style="italic">Italic</button><button class="button secondary format" data-style="bolditalic">Bold italic</button><button class="button secondary format" data-style="sans">Sans-serif</button><button class="button secondary format" data-style="mono">Monospace</button><button class="button secondary format" data-style="strike">Strike</button>
+        </div>
+        <div class="toolbar"><button class="button secondary" id="bulletList">Add bullets</button><button class="button secondary" id="numberList">Add numbers</button><button class="button" id="splitThread">Split thread</button><button class="button secondary" id="copyText">Copy text</button></div>
+        <div class="notice" id="counterSummary">0 characters · LinkedIn fold 210 · X 280 · Threads 500 · Instagram preview 125</div>
+        <div id="threadResults" class="output" aria-live="polite"></div>
+      </>}
+      {tool.kind === 'safezone' && <>
+        <div class="field"><label for="imageFile">Choose a vertical image or frame</label><input id="imageFile" type="file" accept="image/*" /></div>
+        <div class="field"><label for="platform">Overlay preview</label><select id="platform"><option value="instagram">Instagram Reels</option><option value="youtube">YouTube Shorts</option><option value="tiktok">TikTok</option></select></div>
+        <label><input id="showOverlay" type="checkbox" checked /> Show illustrative interface safe zones</label>
+        <div class="toolbar"><button class="button" id="downloadCanvas">Download overlay PNG</button><button class="button secondary" id="downloadPdf">Download PDF</button></div>
+        <p class="notice">Overlay dimensions are practical visual guides, not official or guaranteed platform specifications.</p>
+      </>}
+      {tool.kind === 'thumbnail' && <>
+        <div class="field"><label for="imageFile">Thumbnail image</label><input id="imageFile" type="file" accept="image/*" /></div>
+        <div class="field"><label for="videoTitle">Video title</label><input id="videoTitle" maxlength="120" placeholder="A clear title viewers can trust" /></div>
+        <div class="field"><label for="channelName">Channel name</label><input id="channelName" placeholder="Your channel" /></div>
+        <div class="field"><label for="previewMode">Preview placement</label><select id="previewMode"><option>Desktop Home Grid</option><option>Mobile Feed</option><option>Suggested Sidebar</option><option>Dark Theme</option><option>Light Theme</option></select></div>
+        <div class="toolbar"><button class="button" id="downloadCanvas">Export preview PNG</button><button class="button secondary" id="downloadPdf">Download PDF</button></div>
+        <p class="notice">Compare your result with the sample videos alongside the preview. Samples are illustrative, not live platform listings.</p>
+      </>}
+      {tool.kind === 'post' && <>
+        <div class="field"><label for="displayName">Display name</label><input id="displayName" value="Creator Name" /></div>
+        <div class="field"><label for="handle">Handle</label><input id="handle" value="@creator" /></div>
+        <label><input id="verified" type="checkbox" /> Show verified mark</label>
+        <div class="field"><label for="postText">Post text</label><textarea id="postText" placeholder="Share an update..."></textarea></div>
+        <div class="field"><label for="linkTitle">Optional link card title</label><input id="linkTitle" placeholder="A useful resource for your audience" /></div>
+        <div class="field"><label for="linkUrl">Optional link card URL</label><input id="linkUrl" type="url" placeholder="https://example.com/resource" /></div>
+        <div class="field"><label for="imageFile">Attach an image</label><input id="imageFile" type="file" accept="image/*" /></div>
+        <div class="field"><label for="platform">Mockup platform</label><select id="platform"><option>LinkedIn Post</option><option>X Post</option><option>Instagram Feed Post</option><option>Facebook Post</option></select></div>
+        <div class="toolbar"><button class="button" id="downloadCanvas">Export mockup PNG</button><button class="button secondary" id="downloadPdf">Download PDF</button></div>
+      </>}
+      {tool.kind === 'resizer' && <>
+        <div class="field"><label for="imageFile">Choose source image</label><input id="imageFile" type="file" accept="image/*" /></div>
+        <div class="field"><label for="preset">Canvas preset</label><select id="preset"><option value="1280,720">YouTube Thumbnail — 1280 × 720</option><option value="2560,1440">YouTube Channel Banner — 2560 × 1440</option><option value="1584,396">LinkedIn Banner — 1584 × 396</option><option value="1500,500">X Header — 1500 × 500</option><option value="1080,1350">Instagram Portrait — 1080 × 1350</option><option value="1080,1920">Story / Reel Cover — 1080 × 1920</option></select></div>
+        <div class="field"><label for="focusX">Horizontal crop focus</label><input id="focusX" type="range" min="0" max="100" value="50" /></div>
+        <div class="field"><label for="focusY">Vertical crop focus</label><input id="focusY" type="range" min="0" max="100" value="50" /></div>
+        <div class="field"><label for="format">Export format</label><select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+        <label><input id="showOverlay" type="checkbox" /> Show banner safe-area guide</label>
+        <div class="toolbar"><button class="button" id="downloadCanvas">Download resized image</button><button class="button secondary" id="downloadPdf">Download PDF</button></div>
+      </>}
+      {tool.kind === 'carousel' && <>
+        <div class="field"><label for="imageFile">Choose a wide panorama</label><input id="imageFile" type="file" accept="image/*" /></div>
+        <div class="field"><label for="slideCount">Number of slides</label><select id="slideCount">{[2,3,4,5,6,7,8,9,10].map((n) => <option value={n}>{n} slides</option>)}</select></div>
+        <div class="field"><label for="slideRatio">Slide ratio</label><select id="slideRatio"><option value="1080,1080">Square — 1080 × 1080</option><option value="1080,1350">Portrait — 1080 × 1350</option><option value="grid">3 × 3 Profile Grid</option></select></div>
+        <div class="toolbar"><button class="button" id="splitSlides">Create slides</button><button class="button secondary" id="downloadSlidesZip">Download all slides (.zip)</button><button class="button secondary" id="downloadCanvas">Download current preview</button><button class="button secondary" id="downloadPdf">Download PDF</button></div>
+        <div id="slideDownloads" class="toolbar"></div>
+      </>}
+      {tool.kind === 'utm' && <>
+        <div class="field"><label for="website">Website URL</label><input id="website" type="url" placeholder="https://example.com/page" /></div>
+        <div class="field"><label for="utm_source">utm_source</label><input id="utm_source" list="sources" placeholder="linkedin" /><datalist id="sources"><option>linkedin</option><option>x</option><option>instagram</option><option>youtube</option><option>newsletter</option></datalist></div>
+        <div class="field"><label for="utm_medium">utm_medium</label><input id="utm_medium" placeholder="organic_social" /></div>
+        <div class="field"><label for="utm_campaign">utm_campaign</label><input id="utm_campaign" placeholder="spring_launch" /></div>
+        <div class="field"><label for="utm_term">utm_term (optional)</label><input id="utm_term" /></div>
+        <div class="field"><label for="utm_content">utm_content (optional)</label><input id="utm_content" /></div>
+        <div class="toolbar"><button class="button" id="buildUrl">Build link</button><button class="button secondary" id="copyUrl">Copy</button></div>
+        <div class="field"><label for="urlResult">Tagged URL</label><textarea id="urlResult" readonly></textarea></div>
+        <div id="qrCode"></div>
+        <div class="toolbar"><button class="button secondary" id="downloadQr">Download QR PNG</button><button class="button secondary" id="downloadQrSvg">Download QR SVG</button></div>
+        <div><h3>Recent links (saved only on this device)</h3><div id="recentLinks"></div></div>
+      </>}
+      {tool.kind === 'calculator' && <>
+        <div class="field"><label for="platform">Platform</label><select id="platform"><option>Instagram</option><option>YouTube</option><option>LinkedIn</option><option>X</option></select></div>
+        <div class="field"><label for="followers">Followers / subscribers</label><input id="followers" type="number" min="0" value="10000" /></div>
+        <div class="field"><label for="reach">Post reach (optional)</label><input id="reach" type="number" min="0" value="5000" /></div>
+        <div class="field"><label for="interactions">Interactions (likes + comments + shares + saves)</label><input id="interactions" type="number" min="0" value="450" /></div>
+        <div class="field"><label for="views">Campaign impressions for sponsorship scenario</label><input id="views" type="number" min="0" value="10000" /></div>
+        <div class="field"><label for="cpm">Sponsorship CPM scenario (your currency)</label><input id="cpm" type="number" min="0" step="0.1" value="5" /></div>
+        <div class="field"><label for="ytViews">Estimated monetized YouTube views</label><input id="ytViews" type="number" min="0" value="10000" /></div>
+        <div class="field"><label for="ytRpm">YouTube RPM scenario (your currency)</label><input id="ytRpm" type="number" min="0" step="0.1" value="2" /></div>
+        <div class="field"><label for="niche">Niche / context</label><select id="niche"><option>General creator</option><option>Education</option><option>Technology</option><option>Finance</option><option>Lifestyle</option></select></div>
+        <div class="field"><label for="region">Audience region</label><select id="region"><option>Global / mixed</option><option>United States & Canada</option><option>United Kingdom & Ireland</option><option>Europe</option><option>South Asia</option><option>Latin America</option></select></div>
+        <div id="calcResult" class="notice" aria-live="polite"></div>
+      </>}
+      {tool.kind === 'hashtags' && <>
+        <div class="field"><label for="sourceText">Paste hashtags or caption text</label><textarea id="sourceText" placeholder="#CreatorTips #socialmedia #CreatorTips"></textarea></div>
+        <div class="field"><label for="sortMode">Sort tags</label><select id="sortMode"><option value="input">Keep original order</option><option value="alpha">Alphabetical</option></select></div>
+        <div class="field"><label for="captionSpacer">Caption spacing</label><select id="captionSpacer"><option value="none">No spacer</option><option value="instagram">Instagram invisible caption spacer</option><option value="linkedin">LinkedIn invisible caption spacer</option></select></div>
+        <div class="toolbar"><button class="button" id="cleanTags">Clean & deduplicate</button><button class="button secondary" id="copyText">Copy result</button></div>
+        <div class="field"><label for="tagResult">Clean caption</label><textarea id="tagResult" readonly></textarea></div>
+        <div class="notice">Caption spacing is plain text. Review it in the destination app before publishing.</div>
+      </>}
+      {tool.kind === 'bio' && <>
+        <div class="field"><label for="platform">Profile limit to test</label><select id="platform"><option value="Instagram|150">Instagram bio — 150</option><option value="X|160">X bio — 160</option><option value="TikTok|80">TikTok bio — 80</option><option value="LinkedIn Headline|220">LinkedIn headline — 220</option><option value="YouTube Description Fold|150">YouTube description preview — 150</option></select></div>
+        <div class="field"><label for="sourceText">Profile copy</label><textarea id="sourceText" placeholder="Who you help, what you do, and what to do next..."></textarea></div>
+        <div id="bioCount" class="notice" aria-live="polite"></div>
+        <div class="panel" style="padding:1rem;margin-top:1rem;max-width:380px"><div style="font-size:2rem">◉</div><strong id="bioName">Your profile</strong><p id="bioPreview">Your bio preview appears here.</p><span class="button secondary">Link in bio ↗</span></div>
+      </>}
+    </div>
+    <div class="panel" style="padding:1.25rem">
+      <h2 style="margin-top:0">Live preview</h2>
+      <div class="canvas-frame"><canvas id="previewCanvas" width="720" height="1280" aria-label="Local image preview canvas"></canvas></div>
+      {tool.kind === 'thumbnail' && <div id="thumbnailLayouts" class="tool-grid" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin-top:1rem"></div>}
+      {tool.kind === 'thumbnail' && <div class="competitor-grid" aria-label="Illustrative competitor videos">
+        <div class="competitor-card"><div class="competitor-thumb">Field guide</div><strong>How creators plan a better week</strong><br />Example Studio · 24K views</div>
+        <div class="competitor-card"><div class="competitor-thumb" style="background:linear-gradient(135deg,#455a78,#bd8067)">Quick tips</div><strong>Five small changes that help</strong><br />The Maker Desk · 8K views</div>
+        <div class="competitor-card"><div class="competitor-thumb" style="background:linear-gradient(135deg,#826143,#587b70)">Deep dive</div><strong>What the numbers really mean</strong><br />Useful Signals · 61K views</div>
+      </div>}
+      <p class="status" id="toolStatus" aria-live="polite">Your files stay on this device; nothing is uploaded.</p>
+      <div id="livePreview" class="output" aria-live="polite"></div>
+      {tool.kind === 'thumbnail' && <div class="notice" style="margin-top:1rem">Preview layouts are illustrative. Verify title truncation and current UI in YouTube before publishing.</div>}
+    </div>
+  </div>
+  <script>
+    import '../scripts/tool.ts';
+  </script>
+</section>

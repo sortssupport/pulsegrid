@@ -1,0 +1,66 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { tools } from '../data/tools';
+import { guides } from '../data/guides';
+const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PULSEGRID', url: 'https://pulsegrid.sortstoolstack.in/', description: 'Private, browser-based social media and creator tools.' };
+---
+<SiteLayout title="PULSEGRID — Free Creator & Social Media Tools" description="Format posts, preview social creative, resize images, build campaign links, and more. Free tools that run in your browser." canonical="https://pulsegrid.sortstoolstack.in/" schema={schema} showTopAd={true}>
+  <main>
+    <section class="container" style="padding-block:4.5rem 3rem">
+      <p class="eyebrow">Creator studio · private by design</p>
+      <h1 style="max-width:850px;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.06em;margin:.65rem 0 1rem">Make every post<br /><span style="color:var(--green)">count before it’s live.</span></h1>
+      <p style="max-width:650px;color:var(--muted);font-size:1.15rem">A focused toolkit for social creators. Format, calculate, preview, and export — with your work processed right in your browser.</p>
+      <a href="#tools" class="button" style="margin-top:.75rem">Explore all 10 tools ↓</a>
+      <div class="ecosystem"><span>Part of the SortsToolStack network:</span><a href="https://sortstoolstack.in" rel="noopener">Main hub</a><a href="https://devtools.sortstoolstack.in" rel="noopener">DevTools</a><a href="https://imvora.sortstoolstack.in" rel="noopener">Imvora image studio</a><strong>Pulsegrid active</strong></div>
+    </section>
+    <section id="tools" class="container" style="padding-block:1.5rem">
+      <div style="display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+        <div><p class="eyebrow">Your creator toolkit</p><h2 style="font-size:2rem;margin:.25rem 0">Find the right tool</h2></div>
+        <div class="field" style="margin:0;min-width:min(100%,290px)"><label class="sr-only" for="toolSearch">Search tools</label><input id="toolSearch" type="search" placeholder="Search creator tools..." /></div>
+      </div>
+      <div class="toolbar" aria-label="Filter tools"><button class="button secondary tool-filter" data-filter="all">All tools</button><button class="button secondary tool-filter" data-filter="text">Text & planning</button><button class="button secondary tool-filter" data-filter="visual">Image & preview</button><button class="button secondary tool-filter" data-filter="growth">Analytics & links</button></div>
+      <div class="tool-grid">
+        {tools.map((tool) => <a class="tool-card panel" href={`/${tool.slug}`} data-tool-card data-kind={tool.kind} data-search={`${tool.name} ${tool.short} ${tool.keywords.join(' ')}`.toLowerCase()}>
+          <span class="tool-icon">{tool.icon}</span><h3>{tool.name}</h3><p>{tool.short}</p>
+        </a>)}
+      </div>
+      <p id="noTools" class="notice" hidden>No tools match that search. Try another keyword.</p>
+    </section>
+    <section class="container" style="padding-block:4rem 1rem">
+      <div class="panel" style="padding:clamp(1.25rem,4vw,2.5rem)">
+        <p class="eyebrow">Privacy by design</p><h2 style="font-size:2rem;margin:.3rem 0">Why 100% browser-based processing matters</h2>
+        <p style="max-width:760px;color:var(--muted)">When a tool can do its job on your device, your drafts and images do not need to travel to a server. PULSEGRID uses browser APIs for local previews and exports. No account is required, and no content upload endpoint is used. A few optional conveniences, like recent UTM links, stay in local browser storage until you clear it.</p>
+        <ul><li>Your source images remain on your device.</li><li>You decide what to copy, export, and publish.</li><li>Tools work without connecting social accounts.</li></ul>
+        <a href="/privacy-policy">Read our privacy policy →</a>
+      </div>
+    </section>
+    <section class="container" style="padding-block:3rem">
+      <p class="eyebrow">Practical, original guides</p><h2 style="font-size:2rem;margin:.3rem 0 1.25rem">Creator field notes</h2>
+      <div class="tool-grid">{guides.slice(0, 4).map((guide) => <a class="tool-card panel" href={`/blog/${guide.slug}`}><span class="eyebrow">Creator guide</span><h3>{guide.title}</h3><p>{guide.description}</p></a>)}</div>
+      <p style="margin-top:1.25rem"><a class="button secondary" href="/blog">Browse all guides</a></p>
+    </section>
+  </main>
+  <script>
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-tool-card]')];
+    let activeFilter = 'all';
+    const search = document.querySelector<HTMLInputElement>('#toolSearch');
+    function updateCards() {
+      const value = search?.value.trim().toLowerCase() ?? '';
+      let shown = 0;
+      for (const card of cards) {
+        const category = card.dataset.kind ?? '';
+        const filterMatches = activeFilter === 'all'
+          || (activeFilter === 'text' && ['formatter', 'hashtags', 'bio'].includes(category))
+          || (activeFilter === 'visual' && ['safezone', 'thumbnail', 'post', 'resizer', 'carousel'].includes(category))
+          || (activeFilter === 'growth' && ['utm', 'calculator'].includes(category));
+        const visible = filterMatches && (card.dataset.search ?? '').includes(value);
+        card.hidden = !visible;
+        if (visible) shown++;
+      }
+      const empty = document.querySelector<HTMLElement>('#noTools');
+      if (empty) empty.hidden = shown > 0;
+    }
+    search?.addEventListener('input', updateCards);
+    document.querySelectorAll<HTMLButtonElement>('.tool-filter').forEach((button) => button.addEventListener('click', () => { activeFilter = button.dataset.filter ?? 'all'; updateCards(); }));
+  </script>
+</SiteLayout>

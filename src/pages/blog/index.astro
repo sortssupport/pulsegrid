@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { guides } from '../../data/guides';
+---
+<SiteLayout title="Creator Guides & Field Notes | PULSEGRID" description="Original practical guides to creator workflows, social media sizing, tracking, readability, and performance." canonical="https://pulsegrid.sortstoolstack.in/blog">
+  <main class="container" style="padding-block:3rem">
+    <p class="eyebrow">Learn · test · improve</p><h1 style="font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;letter-spacing:-.05em">Creator guides</h1>
+    <p style="max-width:700px;color:var(--muted)">Clear, practical references for planning social creative, improving readability, and making better-informed publishing decisions.</p>
+    <div class="tool-grid" style="margin-top:2rem">
+      {guides.map((guide) => <article class="panel" style="padding:1.25rem"><p class="eyebrow">Guide · {new Date(guide.date).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p><h2 style="font-size:1.15rem;line-height:1.35"><a href={`/blog/${guide.slug}`} style="text-decoration:none">{guide.title}</a></h2><p style="color:var(--muted)">{guide.description}</p><a href={`/blog/${guide.slug}`}>Read guide →</a></article>)}
+    </div>
+  </main>
+</SiteLayout>

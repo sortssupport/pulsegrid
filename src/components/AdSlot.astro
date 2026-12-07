@@ -1,0 +1,16 @@
+---
+const { placement = 'below' } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
+const slots: Record<string, string | undefined> = {
+  top: import.meta.env.PUBLIC_ADSENSE_SLOT_TOP,
+  sidebar: import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR,
+  below: import.meta.env.PUBLIC_ADSENSE_SLOT_BELOW,
+};
+const slot = slots[placement]?.trim();
+---
+{client && slot && (
+  <div class="ad-wrap" aria-label="Advertisement">
+    <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+)}
