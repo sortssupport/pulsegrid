@@ -21,6 +21,8 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#10211c" />
+    <link rel="icon" type="image/svg+xml" href="/pulsegrid-mark.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -39,7 +41,10 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
   <body data-tool-kind={toolKind}>
     <header class="site-header">
       <div class="container site-header-inner">
-        <a class="brand" href="/" aria-label="PULSEGRID home">PULSE<span>GRID</span></a>
+        <a class="brand" href="/" aria-label="PULSEGRID home">
+          <img class="brand-mark" src="/pulsegrid-mark.svg" width="40" height="40" alt="" />
+          <span class="brand-wordmark">PULSE<span>GRID</span></span>
+        </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="/">Tools</a><a href="/blog">Creator guides</a><a href="/about">About</a>
         </nav>
@@ -49,7 +54,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
     <slot />
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p><strong>PULSEGRID</strong> — useful creator tools, processed in your browser.</p>
+        <p class="footer-brand"><img src="/pulsegrid-mark.svg" width="28" height="28" alt="" /><span><strong>PULSEGRID</strong> — useful creator tools, processed in your browser.</span></p>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/blog">Guides</a>
         </nav>

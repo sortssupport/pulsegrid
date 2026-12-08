@@ -45,8 +45,10 @@ button { cursor: pointer; }
 .ad-wrap ins { display: block; }
 .site-header { border-bottom: 1px solid var(--line); background: #ffffffd9; }
 .site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
-.brand { color: var(--ink); text-decoration: none; font-weight: 950; letter-spacing: -.055em; font-size: 1.35rem; }
-.brand span { color: var(--green); }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; }
+.brand-mark { display: block; width: 40px; height: 40px; flex: none; }
+.brand-wordmark { font-weight: 950; letter-spacing: -.055em; font-size: 1.25rem; }
+.brand-wordmark span { color: var(--green); }
 .nav-links { display: flex; align-items: center; gap: 1.15rem; font-size: .9rem; font-weight: 650; }
 .nav-links a, .footer-links a { text-decoration: none; }
 .nav-links a:hover, .footer-links a:hover { color: var(--green); }
@@ -55,6 +57,8 @@ button { cursor: pointer; }
 .ecosystem strong { color: var(--green); }
 .site-footer { margin-top: 5rem; border-top: 1px solid var(--line); background: white; }
 .footer-inner { padding-block: 2rem; }
+.footer-brand { display: flex; align-items: center; gap: .65rem; margin: 0; }
+.footer-brand img { display: block; width: 28px; height: 28px; flex: none; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: .88rem; }
 .prose h2 { margin-top: 2rem; font-size: 1.45rem; }
 .prose h3 { margin-top: 1.5rem; font-size: 1.12rem; }
