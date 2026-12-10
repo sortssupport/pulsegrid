@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
+import { absoluteUrl } from '../data/site';
 const {
   title = 'PULSEGRID | Creator & Social Media Utilities',
   description = 'Fast, free creator tools that run privately in your browser.',
@@ -11,7 +12,7 @@ const {
   toolKind,
   ogType = 'website',
 } = Astro.props;
-const canonicalUrl = canonical ?? new URL(Astro.url.pathname, 'https://pulsegrid.sortstoolstack.in').href;
+const canonicalUrl = canonical ?? absoluteUrl(Astro.url.pathname);
 const encodedSchema = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : undefined;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
 ---
@@ -25,14 +26,13 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim();
     <link rel="icon" type="image/svg+xml" href="/pulsegrid-mark.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="PULSEGRID" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {encodedSchema && <script type="application/ld+json" set:html={encodedSchema} />}

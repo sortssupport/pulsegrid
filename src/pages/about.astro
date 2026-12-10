@@ -1,12 +1,57 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+const platforms = [
+  { name: 'DevTools', url: 'https://devtools.sortstoolstack.in/', description: 'Developer-focused tools that simplify coding, development, and technical tasks.' },
+  { name: 'IMVORA', url: 'https://imvora.sortstoolstack.in/', description: 'Simple and accessible image editing, conversion, and image-processing tools.' },
+  { name: 'NUMIX', url: 'https://numix.sortstoolstack.in/', description: 'Everyday calculators and converters designed to make calculations quick and easy.' },
+  { name: 'PAGEOX', url: 'https://pageox.sortstoolstack.in/', description: 'Digital document and PDF tools to simplify everyday document-related tasks.' },
+  { name: 'PLAGIX', url: 'https://plagix.sortstoolstack.in/', description: 'Tools designed to support plagiarism checking and originality-related workflows.' },
+  { name: 'PULSEGRID', url: 'https://pulsegrid.sortstoolstack.in/', description: 'A versatile collection of digital productivity, social media, and content creation tools designed for creators, influencers, students, digital marketers, businesses, and everyday users. PulseGrid brings together practical solutions for social media management, content creation, digital marketing, and everyday online tasks. Its tools include Instagram bio generators, hashtag tools, YouTube title and description generators, thumbnail previews, carousel splitters, engagement rate calculators, social media image utilities, and other productivity solutions to help users create, organize, optimize, and improve their digital presence.' },
+  { name: 'SORTS ToolStack', url: 'https://sortstoolstack.in/', description: 'Our main platform that brings our digital tools and services together.' },
+];
 ---
-<SiteLayout title="About PULSEGRID | Creator Tools from SortsToolStack" description="Learn about PULSEGRID, our browser-first creator utilities, and the SortsToolStack network." canonical="https://pulsegrid.sortstoolstack.in/about">
+<SiteLayout title="About Us | PULSEGRID by SORTS ToolStack" description="Learn about SORTS ToolStack, our seven platforms including PULSEGRID, and our mission to make useful digital tools accessible to everyone." canonical="https://pulsegrid.sortstoolstack.in/about">
   <main class="container prose" style="max-width:820px;padding-block:3rem">
-    <p class="eyebrow">About us</p><h1>Creator workflows, made simpler</h1>
-    <p>PULSEGRID is a creator and social media utility suite from the SortsToolStack network. We build focused tools to help people plan, format, preview, and measure online content with less friction.</p>
-    <h2>Our approach</h2><p>We favor small, useful tools that work directly in your browser. Images are processed locally and are not uploaded by these utilities. We aim to explain limitations clearly: social platforms evolve, previews are approximations, and estimates are not promises.</p>
-    <h2>Part of SortsToolStack</h2><p>Our wider network connects the <a href="https://sortstoolstack.in">main hub and guides</a>, <a href="https://devtools.sortstoolstack.in">developer utilities</a>, <a href="https://imvora.sortstoolstack.in">image studio</a>, and PULSEGRID for creators.</p>
-    <h2>Keep in touch</h2><p>Questions, feedback, or accessibility issues? Visit our <a href="/contact">contact page</a>.</p>
+    <p class="eyebrow">About us</p><h1>Welcome to SORTS ToolStack</h1>
+    <p><strong>SORTS ToolStack – Making Technology, Knowledge, and Digital Tools Easy for Everyone.</strong></p>
+    <p>SORTS ToolStack is a growing digital platform dedicated to making everyday technology easier, more accessible, and more useful for everyone.</p>
+    <p>Our primary focus is on students, teachers, educators, developers, and everyday users. We aim to provide simple, reliable, and user-friendly digital tools that help people learn new skills, improve productivity, solve everyday problems, and explore new possibilities.</p>
+    <p>We believe that technology should be easy to access and simple to use, without unnecessary complexity or barriers.</p>
+
+    <h2>Our platforms</h2>
+    <p>SORTS ToolStack brings together seven dedicated platforms, each designed to serve different digital needs.</p>
+    <ol>
+      {platforms.map((platform) => <li>
+        <p><strong>{platform.name === 'PULSEGRID' ? <a href="/">{platform.name}</a> : <a href={platform.url} rel="noopener">{platform.name}</a>}</strong> – {platform.description}</p>
+      </li>)}
+    </ol>
+
+    <h2>Our mission</h2>
+    <p>Our mission is to make useful digital technology accessible to everyone, especially students and teachers.</p>
+    <p>We aim to:</p>
+    <ul>
+      <li>Make learning and knowledge easier to access.</li>
+      <li>Help students and teachers with practical digital tools.</li>
+      <li>Simplify everyday tasks through technology.</li>
+      <li>Create user-friendly applications that anyone can understand.</li>
+      <li>Encourage digital learning, creativity, and productivity.</li>
+      <li>Continuously improve our platforms based on user feedback.</li>
+    </ul>
+
+    <h2>Our commitment to users</h2>
+    <h3>1. Free and accessible tools</h3>
+    <p>We aim to make our tools available without charging users for basic access. We want everyone to benefit from useful technology without unnecessary financial barriers.</p>
+    <h3>2. Privacy and data protection</h3>
+    <p>We respect your privacy. We aim to minimize data collection and protect user information. Where tools support browser-based processing, files are processed locally without requiring uploads to our servers. Please refer to our <a href="/privacy-policy">Privacy Policy</a> for individual tool details.</p>
+    <h3>3. User-friendly experience</h3>
+    <p>Our platforms are designed with simplicity in mind. We focus on clean interfaces, easy navigation, and straightforward functionality.</p>
+    <h3>4. Continuous improvement</h3>
+    <p>We regularly work to improve our applications, fix technical issues, introduce useful features, and make the overall experience better.</p>
+
+    <h2>Our vision</h2>
+    <p>We envision a future where students, teachers, developers, creators, businesses, and everyday users can access useful digital tools in one convenient ecosystem.</p>
+    <p>SORTS ToolStack is built with a simple belief:</p>
+    <p><strong>Technology should make life easier, knowledge should be accessible, and useful tools should be available to everyone.</strong></p>
+    <p>Thank you for being part of SORTS ToolStack. Questions or feedback? Visit our <a href="/contact">contact page</a>.</p>
   </main>
 </SiteLayout>

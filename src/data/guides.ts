@@ -107,7 +107,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'social-media-bio-character-limits-guide', title: 'Every Social Media Bio, Caption & Headline Character Limit in One Place', description: 'A practical reference for common profile character limits, preview folds, and copy testing.', date: '2026-12-07',
+    slug: 'social-media-bio-character-limits-guide', title: 'Social Media Bio, Caption & Headline Character Limits in One Place', description: 'A practical reference for common profile character limits, preview folds, and copy testing.', date: '2026-12-07',
     intro: 'Profile limits and preview folds change, and they may vary by account type, app, or product experiment. Treat any reference table as a drafting aid and verify the limit in the live platform before publishing a profile update or paid campaign.',
     sections: [
       { heading: 'Common drafting limits', body: 'These are useful working limits for copy checks in this suite; platform rules can change. Preview folds are not the same thing as maximum lengths.', bullets: ['Instagram bio: 150 characters (working reference).', 'X bio: 160 characters (working reference).', 'TikTok bio: 80 characters (working reference; account and region differences may apply).', 'LinkedIn headline: up to 220 characters for many profiles.', 'YouTube description preview: the first roughly 150 characters often carry the visible summary, not a total description cap.', 'Instagram caption preview: the opening roughly 125 characters is a useful drafting target, not a strict post limit.'] },

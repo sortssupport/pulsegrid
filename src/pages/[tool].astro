@@ -3,30 +3,40 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ToolWorkspace from '../components/ToolWorkspace.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { tools } from '../data/tools';
+import { toolContent } from '../data/tool-content';
+import { guides } from '../data/guides';
+import { SITE_URL, absoluteUrl } from '../data/site';
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { tool: tool.slug }, props: { tool } }));
 }
 const { tool } = Astro.props;
-const pageUrl = `https://pulsegrid.sortstoolstack.in/${tool.slug}`;
+const pageUrl = absoluteUrl(`/${tool.slug}`);
+const content = toolContent[tool.slug];
 const relatedTools = (tool.related ?? [])
   .map((slug: string) => tools.find((candidate) => candidate.slug === slug))
   .filter((candidate): candidate is (typeof tools)[number] => Boolean(candidate));
+const relatedGuides = guides.filter((guide) => guide.sections.some((section) => section.body.includes(`](/${tool.slug})`)));
+const faqs = [
+  { question: `Is the ${tool.name} free?`, answer: 'Yes. This browser-based utility is free to use and does not require an account.' },
+  ...(content?.faqs ?? []),
+  { question: 'Is my content uploaded or posted anywhere?', answer: 'No. Your input and selected files are processed on this device and are not sent to a PULSEGRID server. The tool never connects to or publishes on your social accounts.' },
+];
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'SoftwareApplication', name: tool.name, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', url: pageUrl, description: tool.description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
-    { '@type': 'FAQPage', mainEntity: [
-      { '@type': 'Question', name: `Is ${tool.name} free?`, acceptedAnswer: { '@type': 'Answer', text: 'Yes. This browser-based utility is free to use.' } },
-      { '@type': 'Question', name: 'Are my files uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. File processing happens locally in your browser; files are not sent to PULSEGRID servers.' } },
-      { '@type': 'Question', name: 'Does this tool publish content to a social platform?', acceptedAnswer: { '@type': 'Answer', text: 'No. It creates local previews or text for you to review and publish yourself.' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Tools', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: tool.name, item: pageUrl },
     ] },
+    { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
   ],
 };
 ---
 <SiteLayout title={`${tool.name} — Free Creator Tool | PULSEGRID`} description={tool.description} canonical={pageUrl} schema={schema} toolKind={tool.kind} showTopAd={true}>
   <main>
     <section class="container" style="padding-block:3rem 1rem">
-      <a href="/" style="color:var(--muted);text-decoration:none">← All tools</a>
+      <nav aria-label="Breadcrumb" style="color:var(--muted)"><a href="/" style="color:var(--muted);text-decoration:none">← All tools</a> / <span aria-current="page">{tool.name}</span></nav>
       <p class="eyebrow" style="margin-top:1.5rem">Free browser-based creator tool</p>
       <h1 style="font-size:clamp(2rem,5vw,3.35rem);line-height:1.1;letter-spacing:-.045em;margin:.4rem 0 1rem">{tool.name}</h1>
       <p style="max-width:720px;color:var(--muted);font-size:1.1rem">{tool.description}</p>
@@ -35,12 +45,21 @@ const schema = {
     <ToolWorkspace tool={tool} />
     <div class="container"><AdSlot placement="below" /></div>
     <section class="container prose" style="max-width:820px;margin-top:3rem">
-      <h2>How to use this tool</h2>
-      <p>Use the controls to prepare and inspect your content before publishing. Any preview is an approximation and platform interfaces may change. Check the final result in the destination app, especially for image crops, character limits, and UI overlays.</p>
+      {content && <>
+        <h2>What the {tool.name} does</h2>
+        <p>{content.purpose}</p>
+        <h2>How to use the {tool.name}</h2>
+        <ol>{content.steps.map((step) => <li>{step}</li>)}</ol>
+        <h2>Tips for better results</h2>
+        <ul>{content.tips.map((tip) => <li>{tip}</li>)}</ul>
+      </>}
+      <p>Any preview is an approximation and platform interfaces change. Check the final result in the destination app, especially image crops, character limits, and interface overlays.</p>
       <h2>Frequently asked questions</h2>
-      <h3>Is my content private?</h3><p>Your input and selected files are processed on this device. This page does not upload content to a PULSEGRID server. Some preferences, such as recent campaign links, can be stored in this browser’s local storage.</p>
-      <h3>Does this tool post to my accounts?</h3><p>No. PULSEGRID has no social account connection. You remain in control of reviewing and publishing your work.</p>
-      <h3>Are platform measurements guaranteed?</h3><p>No. Any platform limits and interface previews are practical references, not official specifications. Verify important details with the platform before publication.</p>
+      {faqs.map((faq) => <><h3>{faq.question}</h3><p>{faq.answer}</p></>)}
+      {relatedGuides.length > 0 && <>
+        <h2>Related guides</h2>
+        <ul>{relatedGuides.map((guide) => <li><a href={`/blog/${guide.slug}`}>{guide.title}</a></li>)}</ul>
+      </>}
     </section>
     {relatedTools.length > 0 && <section class="container" style="max-width:1120px;margin-top:3rem">
       <h2>Related creator tools</h2>
