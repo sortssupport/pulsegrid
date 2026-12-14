@@ -28,8 +28,11 @@ function parse(html) {
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
 }
-// Mirrors Cloudflare Pages: `a.html` is served at `/a`, `index.html` at the directory root.
-const pathFor = (file) => '/' + relative(DIST, file).split(sep).join('/').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+// Mirrors Cloudflare Pages: directory index files are served at trailing-slash URLs.
+const pathFor = (file) => {
+  const path = '/' + relative(DIST, file).split(sep).join('/').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  return path === '/' ? '/' : path.endsWith('/') ? path : `${path}/`;
+};
 
 function sitemapUrls(read) {
   const index = read('sitemap-index.xml');
@@ -83,10 +86,14 @@ for (const page of pages) {
   if (meta.description.length > 170 || (meta.description && meta.description.length < 50)) issues.push(`description length ${meta.description.length}`);
   if (!meta.h1) issues.push('missing h1');
   for (const block of meta.jsonLd) { try { JSON.parse(block); } catch { issues.push('invalid JSON-LD'); } }
-  const badLinks = [...new Set(meta.links.filter((l) => l !== '/' && (l.endsWith('/') || /\.html$/.test(l))))];
+  const badLinks = [...new Set(meta.links.filter((l) => l !== '/' && (!l.endsWith('/') || /\.html$/.test(l))))];
   if (badLinks.length) issues.push(`non-canonical internal links: ${badLinks.join(', ')}`);
   if (!live) {
-    const broken = [...new Set(meta.links.filter((l) => !known.has(l.replace(/\/$/, '') || '/') && !existsSync(join(DIST, l))))];
+    const broken = [...new Set(meta.links.filter((l) => {
+      const target = l === '/' ? '/' : `${l.replace(/\/+$/, '')}/`;
+      const output = target === '/' ? join(DIST, 'index.html') : join(DIST, target.slice(1), 'index.html');
+      return !known.has(target) && !existsSync(output);
+    }))];
     if (broken.length) issues.push(`broken internal links: ${broken.join(', ')}`);
   }
   (byTitle.get(meta.title) ?? byTitle.set(meta.title, []).get(meta.title)).push(url);
@@ -96,12 +103,12 @@ for (const page of pages) {
 }
 for (const [value, urls] of [...byTitle, ...byDesc]) if (value && urls.length > 1) problems.push(`Duplicate title/description "${value}" on ${urls.join(', ')}`);
 for (const url of sitemap.keys()) if (!rows.some((r) => r.url === url)) problems.push(`Sitemap URL has no page: ${url}`);
-if ([...sitemap.keys()].some((u) => u !== SITE + '/' && u.endsWith('/'))) problems.push('Sitemap contains trailing-slash URLs');
+if ([...sitemap.keys()].some((u) => u !== SITE + '/' && !u.endsWith('/'))) problems.push('Sitemap contains non-trailing-slash URLs');
 
-// Duplicate-variant detection: on the live site the trailing-slash form must 30x to the canonical URL in one hop.
+// Duplicate-variant detection: the non-trailing-slash form should redirect to the canonical URL.
 if (live) {
   await Promise.all(rows.filter((r) => !r.url.endsWith('.in/')).map(async (row) => {
-    const variant = await fetchNoFollow(base + row.url.replace(SITE, '') + '/');
+    const variant = await fetchNoFollow(base + row.url.replace(SITE, '').replace(/\/$/, ''));
     row.slashVariant = `${variant.status} -> ${variant.location}`;
     const target = variant.location ? new URL(variant.location, base).href.replace(base, SITE) : '';
     if (![301, 308].includes(variant.status) || target !== row.url) row.issues.push(`trailing-slash variant returns ${row.slashVariant}`);

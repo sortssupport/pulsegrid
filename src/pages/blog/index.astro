@@ -1,13 +1,42 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { guides } from '../../data/guides';
+import { blogIndexFaqs } from '../../data/guide-faqs';
+import { breadcrumbList } from '../../data/structured-data';
+const pageUrl = 'https://pulsegrid.sortstoolstack.in/blog/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: 'PULSEGRID Creator Guides', url: pageUrl },
+    {
+      '@type': 'FAQPage',
+      mainEntity: blogIndexFaqs.map((faq) => ({
+        '@type': 'Question', name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+    breadcrumbList([{ name: 'Home', url: 'https://pulsegrid.sortstoolstack.in/' }, { name: 'Creator guides', url: pageUrl }]),
+  ],
+};
 ---
-<SiteLayout title="Creator Guides & Field Notes | PULSEGRID" description="Original practical guides to creator workflows, social media sizing, tracking, readability, and performance." canonical="https://pulsegrid.sortstoolstack.in/blog">
+<SiteLayout title="Creator Guides & Field Notes | PULSEGRID" description="Original practical guides to creator workflows, social media sizing, tracking, readability, and performance." canonical={pageUrl} schema={schema}>
   <main class="container" style="padding-block:3rem">
     <p class="eyebrow">Learn · test · improve</p><h1 style="font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;letter-spacing:-.05em">Creator guides</h1>
     <p style="max-width:700px;color:var(--muted)">Clear, practical references for planning social creative, improving readability, and making better-informed publishing decisions.</p>
+    <section class="prose" style="max-width:820px">
+      <h2>Use a guide to make a repeatable workflow</h2>
+      <p>These field notes are written to help you make a specific decision, not to promise a shortcut to platform reach. Start with the guide that matches the work in front of you: preparing a visual, writing metadata, building a campaign link, or reviewing a measurement. Each article explains useful starting points and calls out where platform behavior can vary. Before publishing, verify current settings in the app you use and keep an editable source so you can revise work when a requirement changes.</p>
+      <p>For a visual workflow, review <a href="/blog/social-media-image-sizes-cheat-sheet/">image dimensions</a>, then check a vertical design with the <a href="/reels-safe-zone-checker/">Reels Safe-Zone Checker</a> or prepare a panoramic sequence with the <a href="/carousel-splitter/">Carousel Splitter</a>. For video packaging, the <a href="/blog/youtube-seo-title-description-tags-guide/">YouTube metadata guide</a> pairs well with the <a href="/youtube-title-generator/">title generator</a> and <a href="/youtube-tags-generator/">YouTube Tags Generator</a>. To prepare short motion, read the <a href="/blog/how-to-convert-video-to-gif-without-losing-quality/">GIF conversion guide</a> before choosing an export format.</p>
+      <h2>Check assumptions before applying advice</h2>
+      <p>Social products change their image crops, preview surfaces, character limits, analytics labels, and upload requirements. A reference dimension or formula is useful only when you understand what it measures and when it was checked. Treat examples as starting points, confirm them against official help materials, and document your own assumptions when comparing campaign results. For estimates, show the inputs and explain that different platforms and contracts can produce different outcomes.</p>
+      <p>Use the companion tools as local workspaces: selected assets and drafts are designed to stay in your browser, while optional recent results may be stored in browser-local history. Review generated text and exported files yourself. The <a href="/disclaimer/">PULSEGRID Disclaimer</a> explains the limits of previews, estimates, and third-party links.</p>
+    </section>
     <div class="tool-grid" style="margin-top:2rem">
-      {guides.map((guide) => <article class="panel" style="padding:1.25rem"><p class="eyebrow">Guide · {new Date(guide.date).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p><h2 style="font-size:1.15rem;line-height:1.35"><a href={`/blog/${guide.slug}`} style="text-decoration:none">{guide.title}</a></h2><p style="color:var(--muted)">{guide.description}</p><a href={`/blog/${guide.slug}`}>Read guide →</a></article>)}
+      {guides.map((guide) => <article class="panel" style="padding:1.25rem"><p class="eyebrow">Guide · {new Date(guide.date).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p><h2 style="font-size:1.15rem;line-height:1.35"><a href={`/blog/${guide.slug}/`} style="text-decoration:none">{guide.title}</a></h2><p style="color:var(--muted)">{guide.description}</p><a href={`/blog/${guide.slug}/`}>Read guide →</a></article>)}
     </div>
+    <section class="prose" style="max-width:820px;margin-top:3rem" aria-labelledby="blog-faq-heading">
+      <h2 id="blog-faq-heading">Questions about these guides</h2>
+      {blogIndexFaqs.map((faq) => <div><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}
+    </section>
   </main>
 </SiteLayout>

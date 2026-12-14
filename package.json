@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/normalize-sitemap-dates.js",
     "preview": "astro preview",
     "check": "astro check",
     "audit:seo": "node scripts/seo-audit.mjs"

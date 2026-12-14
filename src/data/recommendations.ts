@@ -1,0 +1,47 @@
+export const toolRelatedGuides: Record<string, string[]> = {
+  'linkedin-text-formatter': ['how-to-format-linkedin-posts-for-readability', 'social-media-bio-character-limits-guide'],
+  'reels-safe-zone-checker': ['instagram-reels-youtube-shorts-safe-zones', 'social-media-image-sizes-cheat-sheet'],
+  'youtube-thumbnail-preview': ['youtube-thumbnail-design-checklist', 'youtube-seo-title-description-tags-guide'],
+  'social-post-preview': ['social-media-image-sizes-cheat-sheet', 'how-to-format-linkedin-posts-for-readability'],
+  'social-image-resizer': ['social-media-image-sizes-cheat-sheet', 'instagram-reels-youtube-shorts-safe-zones'],
+  'carousel-splitter': ['how-to-make-seamless-instagram-linkedin-carousels', 'social-media-image-sizes-cheat-sheet'],
+  'utm-link-builder': ['how-to-use-utm-parameters-for-social-media', 'how-to-calculate-social-media-engagement-rate'],
+  'engagement-rate-calculator': ['how-to-calculate-social-media-engagement-rate', 'how-to-use-utm-parameters-for-social-media'],
+  'hashtag-cleaner': ['youtube-seo-title-description-tags-guide', 'how-to-format-linkedin-posts-for-readability'],
+  'bio-link-preview': ['social-media-bio-character-limits-guide', 'how-to-format-linkedin-posts-for-readability'],
+  'youtube-thumbnail-resizer': ['youtube-thumbnail-design-checklist', 'social-media-image-sizes-cheat-sheet'],
+  'youtube-title-generator': ['youtube-seo-title-description-tags-guide', 'youtube-thumbnail-design-checklist'],
+  'youtube-description-generator': ['youtube-seo-title-description-tags-guide', 'how-to-use-utm-parameters-for-social-media'],
+  'youtube-tags-generator': ['youtube-seo-title-description-tags-guide', 'youtube-thumbnail-design-checklist'],
+  'hashtag-generator': ['youtube-seo-title-description-tags-guide', 'how-to-format-linkedin-posts-for-readability'],
+  'instagram-bio-generator': ['social-media-bio-character-limits-guide', 'how-to-format-linkedin-posts-for-readability'],
+  'instagram-font-generator': ['how-to-format-linkedin-posts-for-readability', 'social-media-bio-character-limits-guide'],
+  'caption-generator': ['how-to-format-linkedin-posts-for-readability', 'youtube-seo-title-description-tags-guide'],
+  'video-to-gif': ['how-to-convert-video-to-gif-without-losing-quality', 'social-media-image-sizes-cheat-sheet'],
+};
+
+export const guideRelatedTools: Record<string, string[]> = {
+  'social-media-image-sizes-cheat-sheet': ['social-image-resizer', 'carousel-splitter', 'reels-safe-zone-checker'],
+  'instagram-reels-youtube-shorts-safe-zones': ['reels-safe-zone-checker', 'social-image-resizer', 'youtube-thumbnail-resizer'],
+  'how-to-format-linkedin-posts-for-readability': ['linkedin-text-formatter', 'caption-generator', 'instagram-font-generator'],
+  'youtube-thumbnail-design-checklist': ['youtube-thumbnail-preview', 'youtube-thumbnail-resizer', 'youtube-title-generator'],
+  'how-to-use-utm-parameters-for-social-media': ['utm-link-builder', 'engagement-rate-calculator', 'youtube-description-generator'],
+  'how-to-make-seamless-instagram-linkedin-carousels': ['carousel-splitter', 'social-image-resizer', 'social-post-preview'],
+  'how-to-calculate-social-media-engagement-rate': ['engagement-rate-calculator', 'utm-link-builder', 'caption-generator'],
+  'social-media-bio-character-limits-guide': ['bio-link-preview', 'instagram-bio-generator', 'instagram-font-generator'],
+  'youtube-seo-title-description-tags-guide': ['youtube-title-generator', 'youtube-description-generator', 'youtube-tags-generator'],
+  'how-to-convert-video-to-gif-without-losing-quality': ['video-to-gif', 'social-image-resizer', 'reels-safe-zone-checker'],
+};
+
+export const guideRelatedGuides: Record<string, string[]> = {
+  'social-media-image-sizes-cheat-sheet': ['instagram-reels-youtube-shorts-safe-zones', 'how-to-make-seamless-instagram-linkedin-carousels'],
+  'instagram-reels-youtube-shorts-safe-zones': ['social-media-image-sizes-cheat-sheet', 'how-to-convert-video-to-gif-without-losing-quality'],
+  'how-to-format-linkedin-posts-for-readability': ['social-media-bio-character-limits-guide', 'youtube-seo-title-description-tags-guide'],
+  'youtube-thumbnail-design-checklist': ['youtube-seo-title-description-tags-guide', 'social-media-image-sizes-cheat-sheet'],
+  'how-to-use-utm-parameters-for-social-media': ['how-to-calculate-social-media-engagement-rate', 'youtube-seo-title-description-tags-guide'],
+  'how-to-make-seamless-instagram-linkedin-carousels': ['social-media-image-sizes-cheat-sheet', 'how-to-format-linkedin-posts-for-readability'],
+  'how-to-calculate-social-media-engagement-rate': ['how-to-use-utm-parameters-for-social-media', 'youtube-seo-title-description-tags-guide'],
+  'social-media-bio-character-limits-guide': ['how-to-format-linkedin-posts-for-readability', 'youtube-seo-title-description-tags-guide'],
+  'youtube-seo-title-description-tags-guide': ['youtube-thumbnail-design-checklist', 'how-to-use-utm-parameters-for-social-media'],
+  'how-to-convert-video-to-gif-without-losing-quality': ['instagram-reels-youtube-shorts-safe-zones', 'social-media-image-sizes-cheat-sheet'],
+};

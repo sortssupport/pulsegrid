@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { tools } from '../data/tools';
 import { guides } from '../data/guides';
+import { instagramUrl, siteProperties } from '../data/site';
 const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PULSEGRID', url: 'https://pulsegrid.sortstoolstack.in/', description: 'Private, browser-based social media and creator tools.' };
 ---
 <SiteLayout title="PULSEGRID — Free Creator & Social Media Tools" description="Format posts, preview social creative, resize images, build campaign links, and more. Free tools that run in your browser." canonical="https://pulsegrid.sortstoolstack.in/" schema={schema} showTopAd={true}>
@@ -11,7 +12,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PU
       <h1 style="max-width:850px;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.06em;margin:.65rem 0 1rem">Make every post<br /><span style="color:var(--green)">count before it’s live.</span></h1>
       <p style="max-width:650px;color:var(--muted);font-size:1.15rem">A focused toolkit for social creators. Format, calculate, preview, and export — with your work processed right in your browser.</p>
       <a href="#tools" class="button" style="margin-top:.75rem">Explore all 19 tools ↓</a>
-      <div class="ecosystem"><span>Part of the SortsToolStack network:</span><a href="https://sortstoolstack.in" rel="noopener">Main hub</a><a href="https://devtools.sortstoolstack.in" rel="noopener">DevTools</a><a href="https://imvora.sortstoolstack.in" rel="noopener">Imvora image studio</a><strong>Pulsegrid active</strong></div>
+      <div class="ecosystem" aria-label="SORTS ToolStack ecosystem and social channels"><span>Part of the SORTS ToolStack network:</span>{siteProperties.map((site) => <a href={site.url} target="_blank" rel="noopener">{site.name}</a>)}<a href={instagramUrl} target="_blank" rel="noopener noreferrer">Official Instagram</a><span>YouTube — Coming soon</span></div>
     </section>
     <section id="tools" class="container" style="padding-block:1.5rem">
       <div style="display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap">
@@ -20,24 +21,32 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PU
       </div>
       <div class="toolbar" aria-label="Filter tools"><button class="button secondary tool-filter" data-filter="all">All tools</button><button class="button secondary tool-filter" data-filter="youtube">YouTube Tools</button><button class="button secondary tool-filter" data-filter="instagram">Instagram Tools</button><button class="button secondary tool-filter" data-filter="visual">Video & Image Tools</button><button class="button secondary tool-filter" data-filter="writing">Writing & Growth Tools</button></div>
       <div class="tool-grid">
-        {tools.map((tool) => <a class="tool-card panel" href={`/${tool.slug}`} data-tool-card data-categories={tool.categories.join(' ')} data-search={`${tool.name} ${tool.short} ${tool.keywords.join(' ')}`.toLowerCase()}>
+        {tools.map((tool) => <a class="tool-card panel" href={`/${tool.slug}/`} data-tool-card data-categories={tool.categories.join(' ')} data-search={`${tool.name} ${tool.short} ${tool.keywords.join(' ')}`.toLowerCase()}>
           <span class="tool-icon">{tool.icon}</span><h3>{tool.name}</h3><p>{tool.short}</p>
         </a>)}
       </div>
       <p id="noTools" class="notice" hidden>No tools match that search. Try another keyword.</p>
+    </section>
+    <section class="container" style="padding-block:2rem">
+      <p class="eyebrow">Featured links</p><h2 style="font-size:2rem;margin:.25rem 0 1.25rem">Useful tools and clear policies</h2>
+      <div class="tool-grid">
+        <a class="tool-card panel" href="/hashtag-generator/"><span class="tool-icon">#+</span><h3>Social Hashtag Generator</h3><p>Draft relevant hashtag groups for Instagram, LinkedIn, YouTube Shorts, and X.</p></a>
+        <a class="tool-card panel" href="/youtube-tags-generator/"><span class="tool-icon">#</span><h3>YouTube Tags Generator</h3><p>Explore topic-related tags, review each suggestion, and keep the set within the character limit.</p></a>
+        <a class="tool-card panel" href="/disclaimer/"><span class="tool-icon">i</span><h3>Read the PULSEGRID Disclaimer</h3><p>Understand the limits of platform previews, estimates, generated suggestions, and third-party links.</p></a>
+      </div>
     </section>
     <section class="container" style="padding-block:4rem 1rem">
       <div class="panel" style="padding:clamp(1.25rem,4vw,2.5rem)">
         <p class="eyebrow">Privacy by design</p><h2 style="font-size:2rem;margin:.3rem 0">Why 100% browser-based processing matters</h2>
         <p style="max-width:760px;color:var(--muted)">When a tool can do its job on your device, your drafts and images do not need to travel to a server. PULSEGRID uses browser APIs for local previews and exports. No account is required, and no content upload endpoint is used. A few optional conveniences, like recent UTM links, stay in local browser storage until you clear it.</p>
         <ul><li>Your source images remain on your device.</li><li>You decide what to copy, export, and publish.</li><li>Tools work without connecting social accounts.</li></ul>
-        <a href="/privacy-policy">Read our privacy policy →</a>
+        <a href="/privacy-policy/">Read our privacy policy →</a>
       </div>
     </section>
     <section class="container" style="padding-block:3rem">
       <p class="eyebrow">Practical, original guides</p><h2 style="font-size:2rem;margin:.3rem 0 1.25rem">Creator field notes</h2>
-      <div class="tool-grid">{guides.slice(0, 4).map((guide) => <a class="tool-card panel" href={`/blog/${guide.slug}`}><span class="eyebrow">Creator guide</span><h3>{guide.title}</h3><p>{guide.description}</p></a>)}</div>
-      <p style="margin-top:1.25rem"><a class="button secondary" href="/blog">Browse all guides</a></p>
+      <div class="tool-grid">{guides.slice(0, 4).map((guide) => <a class="tool-card panel" href={`/blog/${guide.slug}/`}><span class="eyebrow">Creator guide</span><h3>{guide.title}</h3><p>{guide.description}</p></a>)}</div>
+      <p style="margin-top:1.25rem"><a class="button secondary" href="/blog/">Browse all guides</a></p>
     </section>
   </main>
   <script>

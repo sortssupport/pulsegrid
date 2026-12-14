@@ -1,14 +1,32 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { contactEmail } from '../data/site';
+import { breadcrumbList } from '../data/structured-data';
+
+const pageUrl = 'https://pulsegrid.sortstoolstack.in/terms/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: 'PULSEGRID Terms of Use', url: pageUrl },
+    breadcrumbList([{ name: 'Home', url: 'https://pulsegrid.sortstoolstack.in/' }, { name: 'Terms of Use', url: pageUrl }]),
+  ],
+};
 ---
-<SiteLayout title="Terms of Use | PULSEGRID" description="Terms and conditions for using PULSEGRID browser-based creator utilities." canonical="https://pulsegrid.sortstoolstack.in/terms">
+<SiteLayout title="Terms of Use | PULSEGRID" description="Terms for using PULSEGRID’s browser-based creator utilities, content, and external links." canonical={pageUrl} schema={schema}>
   <main class="container prose" style="max-width:820px;padding-block:3rem">
-    <p class="eyebrow">Last updated December 7, 2026</p><h1>Terms of Use</h1>
+    <p class="eyebrow">Last updated December 14, 2026</p><h1>Terms of Use</h1>
     <p>By accessing PULSEGRID, you agree to use the site lawfully and responsibly. If you do not agree, do not use the service.</p>
-    <h2>Tools and content</h2><p>PULSEGRID provides browser-based utilities and general educational material. We may change, suspend, or discontinue features. You are responsible for reviewing your inputs and any generated output before using or publishing it.</p>
-    <h2>No professional or platform guarantee</h2><p>Platform dimensions, character limits, previews, calculations, and estimates are informational. They may be incomplete, change without notice, or differ across devices and accounts. Verify current requirements with the relevant platform. No output guarantees reach, engagement, revenue, or business results.</p>
-    <h2>Your responsibility</h2><p>You retain responsibility for rights, permissions, privacy, and accuracy of content you create or upload into your browser. Do not use the site to violate law, infringe others’ rights, or interfere with the site.</p>
-    <h2>Availability and liability</h2><p>The site is provided on an “as is” and “as available” basis to the extent permitted by law. We do not warrant uninterrupted operation or that every output will meet your needs. To the extent permitted by law, PULSEGRID disclaims liability for indirect or consequential loss arising from use of the site.</p>
-    <h2>Contact</h2><p>Questions about these terms: <a href="mailto:sortssupport@gmail.com">sortssupport@gmail.com</a>.</p>
+    <h2>Using the tools and website</h2>
+    <p>PULSEGRID provides browser-based utilities and general educational material. You may use the tools for lawful, personal, or business workflows, subject to these terms and applicable law. You are responsible for reviewing your inputs, generated output, downloads, and any content you choose to publish. A generated suggestion is not a substitute for your own review.</p>
+    <h2>Acceptable use and content rights</h2>
+    <p>Do not use the site to violate law, infringe another person’s rights, distribute harmful or deceptive material, interfere with service operation, or attempt to access systems without authorization. You remain responsible for having the rights and permissions needed for images, text, marks, and other material you select or create. Do not submit information about another person without an appropriate legal basis and permission.</p>
+    <h2>Accuracy and third-party requirements</h2>
+    <p>Platform dimensions, character counts, overlays, previews, formulas, and estimates are informational tools. They may change, be incomplete, or behave differently across devices and accounts. Verify current requirements with the relevant platform before relying on an output. PULSEGRID is not affiliated with social networks named on the site, and no output guarantees reach, engagement, revenue, or business results.</p>
+    <h2>Availability, changes, and external services</h2>
+    <p>We may change, suspend, or discontinue a feature, guide, or part of the site. Browser support, device memory, connectivity, hosting, and third-party services can affect availability. External sites and advertisements are controlled by their respective providers; following a link does not mean PULSEGRID endorses that service or its terms.</p>
+    <h2>Disclaimer and limitation</h2>
+    <p>To the extent permitted by applicable law, the website and tools are provided on an “as is” and “as available” basis without a promise that every output will meet your needs or that access will be uninterrupted. Nothing in these terms excludes rights or remedies that cannot legally be excluded. To the extent permitted by law, PULSEGRID is not liable for indirect or consequential loss arising from use of the site.</p>
+    <h2>Updates and contact</h2>
+    <p>We may revise these terms as the service changes. Continued use after an updated version is published means you are using the site under the posted terms to the extent permitted by law. Questions about these terms: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
   </main>
 </SiteLayout>
