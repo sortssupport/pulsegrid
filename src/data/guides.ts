@@ -2,7 +2,7 @@ export type Guide = { slug: string; title: string; description: string; date: st
 
 export const guides: Guide[] = [
   {
-    slug: 'social-media-image-sizes-cheat-sheet', title: 'Complete Social Media Image & Banner Dimensions Guide', description: 'A practical, creator-friendly guide to choosing social media image dimensions, safe areas, and export settings.', date: '2026-12-07',
+    slug: 'social-media-image-sizes-cheat-sheet', title: 'Social Media Image & Banner Sizes Guide', description: 'A practical, creator-friendly guide to choosing social media image dimensions, safe areas, and export settings.', date: '2026-12-07',
     intro: 'A platform’s recommended image size is a starting point, not a promise that every pixel will appear everywhere. Feeds crop differently by device, interfaces cover edges, and image compression can soften small details. A reliable workflow starts with the placement, uses a high-quality master, and checks the result at the smallest size your audience is likely to see.',
     sections: [
       { heading: 'Quick reference dimensions', body: 'These common working dimensions make a useful starting set. Platform interfaces and specifications change, so check the current upload guidance before a high-stakes campaign.', bullets: ['YouTube thumbnail: 1280 × 720 px, 16:9.', 'YouTube channel banner: 2560 × 1440 px; keep key text and faces near the centered safe region.', 'LinkedIn personal or company banner: 1584 × 396 px, a wide 4:1 canvas.', 'X header: 1500 × 500 px; reserve room for the profile avatar overlap.', 'Instagram portrait feed: 1080 × 1350 px, 4:5.', 'Story and vertical video cover: 1080 × 1920 px, 9:16.'] },
@@ -17,7 +17,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'instagram-reels-youtube-shorts-safe-zones', title: 'Instagram Reels & YouTube Shorts Safe-Zone Dimensions Explained', description: 'Understand vertical video overlays, safe areas, and a reliable way to preview short-form creative.', date: '2026-12-07',
+    slug: 'instagram-reels-youtube-shorts-safe-zones', title: 'Reels & YouTube Shorts Safe Zones Guide', description: 'Understand vertical video overlays, safe areas, and a reliable way to preview short-form creative.', date: '2026-12-07',
     intro: 'Short-form video is usually designed on a 9:16 canvas, but the full canvas is not a dependable text area. Captions, account labels, navigation, and engagement controls may sit above the footage. The exact interface varies by device, account, and app version. Treat safe zones as a practical risk-reduction guide, then preview your own creative in the target application before publishing.',
     sections: [
       { heading: 'Think in relative zones, not one magic pixel value', body: 'At 1080 × 1920, keep important type and faces away from the outer edges. Reserve extra room at the top for status and navigation, at the bottom for captions and audio information, and on the right for action buttons. Different apps and placements do not share one guaranteed overlay map. Use conservative margins, especially when a message must remain readable without sound.' },
@@ -32,7 +32,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'how-to-format-linkedin-posts-for-readability', title: 'How to Format LinkedIn Posts Without Hurting Accessibility or Reach', description: 'Practical formatting advice for readable LinkedIn posts, with accessibility checks and character-fold context.', date: '2026-12-07',
+    slug: 'how-to-format-linkedin-posts-for-readability', title: 'How to Format LinkedIn Posts Clearly', description: 'Practical formatting advice for readable LinkedIn posts, with accessibility checks and character-fold context.', date: '2026-12-07',
     intro: 'Readable professional posts do not need a wall of decorative Unicode. Clear writing, short paragraphs, meaningful structure, and a strong first few lines are more dependable than unusual fonts. The first screen may truncate a post differently across clients, so make the opening useful and avoid promising a universal character cutoff.',
     sections: [
       { heading: 'Lead with the point', body: 'Readers should understand why the post matters before they need to expand it. Start with a specific observation, question, or useful result, then explain the context. Avoid bait-and-switch openers that imply a secret but delay the answer. A preview fold is a design constraint; it is not evidence that a particular character count guarantees reach.' },
@@ -47,7 +47,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'youtube-thumbnail-design-checklist', title: 'YouTube Thumbnail & Title Optimization Checklist Before Publishing', description: 'A practical pre-publish checklist for clear thumbnails, paired titles, and small-screen review.', date: '2026-12-07',
+    slug: 'youtube-thumbnail-design-checklist', title: 'YouTube Thumbnail & Title Checklist', description: 'A practical pre-publish checklist for clear thumbnails, paired titles, and small-screen review.', date: '2026-12-07',
     intro: 'A thumbnail and title work as one promise. The thumbnail earns a pause, while the title adds enough context for viewers to decide whether the video is relevant. Optimizing the pair means making the subject clear and the expectation accurate, not exaggerating a claim to chase clicks.',
     sections: [
       { heading: 'Use a readable visual hierarchy', body: 'A strong thumbnail usually has one primary subject and a clear contrast between foreground and background. Keep on-image words brief; the title already carries explanatory detail. Faces can communicate emotion, but they are not mandatory. Crop tightly enough to make the focal point recognizable at a small size, and avoid using tiny logos or decorative text that disappears in the feed.' },
@@ -75,7 +75,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'how-to-make-seamless-instagram-linkedin-carousels', title: 'How to Design and Slice Seamless Swipeable Carousels', description: 'Plan panoramic carousel artwork, consistent slide dimensions, and precise slicing before publishing.', date: '2026-12-07',
+    slug: 'how-to-make-seamless-instagram-linkedin-carousels', title: 'How to Design Seamless Social Carousels', description: 'Plan panoramic carousel artwork, consistent slide dimensions, and precise slicing before publishing.', date: '2026-12-07',
     intro: 'A seamless carousel uses the visual continuity between slides to encourage a swipe, but continuity should support a useful sequence rather than become a puzzle. Plan the full story first, divide it into predictable panels, and make every slide understandable when it is encountered alone.',
     sections: [
       { heading: 'Plan slide count before the artwork', body: 'Choose the number and aspect ratio of slides before building the panorama. For square slides, a five-panel strip is 5400 × 1080 when each panel is 1080 × 1080. Portrait panels require a taller strip, for example 5400 × 1350 for five 1080 × 1350 slides. The [Carousel Splitter](/carousel-splitter) can divide a wide canvas into equal panels, but it cannot fix a layout that was designed to the wrong dimensions.' },
@@ -90,7 +90,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'how-to-calculate-social-media-engagement-rate', title: 'Engagement Rate Formulas Explained: Followers vs. Reach Benchmarks', description: 'Compare follower- and reach-based engagement formulas and interpret the results carefully.', date: '2026-12-07',
+    slug: 'how-to-calculate-social-media-engagement-rate', title: 'Engagement Rate Formulas & Benchmarks', description: 'Compare follower- and reach-based engagement formulas and interpret the results carefully.', date: '2026-12-07',
     intro: 'Engagement rate is a ratio, not a universal score. A result depends on the interactions included, the denominator, the time period, and the platform’s reporting definitions. Always name the formula alongside the percentage so two numbers are not compared as though they measured the same thing.',
     sections: [
       { heading: 'Follower-based engagement', body: 'A common post-level formula is (likes + comments + shares + saves) ÷ followers × 100. It can help compare posts on one account, but followers are not the same as people who saw a post. The audience size may also change during the measurement period. Define whether you use followers at publication or at the end of the reporting interval.' },
@@ -105,7 +105,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'social-media-bio-character-limits-guide', title: 'Social Media Bio, Caption & Headline Character Limits in One Place', description: 'A practical reference for common profile character limits, preview folds, and copy testing.', date: '2026-12-07',
+    slug: 'social-media-bio-character-limits-guide', title: 'Social Media Bio & Caption Limits Guide', description: 'A practical reference for common profile character limits, preview folds, and copy testing.', date: '2026-12-07',
     intro: 'Profile limits and preview folds change, and they may vary by account type, app, or product experiment. Treat any reference table as a drafting aid and verify the limit in the live platform before publishing a profile update or paid campaign.',
     sections: [
       { heading: 'Common drafting limits', body: 'These are useful working limits for copy checks in this suite; platform rules can change. Preview folds are not the same thing as maximum lengths.', bullets: ['Instagram bio: 150 characters (working reference).', 'X bio: 160 characters (working reference).', 'TikTok bio: 80 characters (working reference; account and region differences may apply).', 'LinkedIn headline: up to 220 characters for many profiles.', 'YouTube description preview: the first roughly 150 characters often carry the visible summary, not a total description cap.', 'Instagram caption preview: the opening roughly 125 characters is a useful drafting target, not a strict post limit.'] },
@@ -120,7 +120,7 @@ export const guides: Guide[] = [
     ],
   },
   {
-    slug: 'youtube-seo-title-description-tags-guide', title: 'YouTube Title, Description & Tags Optimization Guide', description: 'A practical workflow for writing accurate YouTube titles, useful descriptions, and focused tags.', date: '2026-12-07',
+    slug: 'youtube-seo-title-description-tags-guide', title: 'YouTube Title, Description & Tags Guide', description: 'A practical workflow for writing accurate YouTube titles, useful descriptions, and focused tags.', date: '2026-12-07',
     intro: 'YouTube metadata helps people understand a video before they watch it, but no title formula or tag list can guarantee discovery. Strong optimization begins with a useful video, a clear audience, and language that accurately describes what viewers will get. Treat titles, descriptions, and tags as connected context: each should clarify the subject without repeating keywords unnaturally.',
     sections: [
       { heading: 'Start with the viewer’s intent', body: 'Before drafting metadata, write one sentence describing the audience and the question the video answers. Search phrases are useful clues, but the same phrase can represent different needs: someone searching for a camera may want a buying comparison, a setup walkthrough, or a repair. Decide what your video actually delivers and use the wording a real viewer would understand. Search suggestions and comments can help reveal vocabulary, but do not assume that a popular phrase is a good fit for a video that only mentions the topic briefly. The [YouTube Title Generator](/youtube-title-generator) can help explore different angles from one topic and audience.' },

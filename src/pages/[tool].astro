@@ -65,6 +65,37 @@ const schema = {
     <div class="container"><AdSlot placement="below" /></div>
     <section class="container prose" style="max-width:820px;margin-top:3rem">
       <p>Any preview is an approximation and platform interfaces change. Check the final result in the destination app, especially image crops, character limits, and interface overlays.</p>
+      <section aria-labelledby="tool-specs-heading">
+        <h2 id="tool-specs-heading">{tool.name} Quick-Reference Specifications</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Processing</td>
+                <td>100% client-side in your browser (no server upload)</td>
+              </tr>
+              <tr>
+                <td>Privacy</td>
+                <td>Images and text stay in local memory; zero cloud storage</td>
+              </tr>
+              <tr>
+                <td>Cost &amp; Access</td>
+                <td>Free to use, no account or sign-up required</td>
+              </tr>
+              <tr>
+                <td>Supported Platforms</td>
+                <td>Instagram, YouTube, LinkedIn, X, and TikTok workflows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
       {guide.sections.map((section) => <section><h2>{section.heading}</h2><p>{section.body}</p></section>)}
       <section aria-labelledby="tool-faq-heading">
         <h2 id="tool-faq-heading">Frequently asked questions</h2>
